@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Green Champion Login</title>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <link href="data:image/x-icon;base64," rel="icon" type="image/x-icon" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style>
+      /* Combined CSS from shared.css and style.css */
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+      :root {
+        --primary-color: #00796b;
+        --secondary-color: #e0f2f1;
+        --accent-color: #38e07b;
+        --background-dark: rgb(249 250 251);
+        --background-light: #f8fafc;
+        --text-dark: #101713;
+        --text-light: #fff;
+        --border-radius: 1.5rem;
+        --font-family: 'Inter', 'Spline Sans', 'Noto Sans', Arial, sans-serif;
+      }
+
+      html,
+      body {
+        font-family: var(--font-family);
+        margin: 0;
+        padding: 0;
+        background: var(--background-light);
+        color: var(--text-dark);
+        min-height: 100vh;
+        font-size: 18px;
+        overflow-x: hidden;
+      }
+
+      /* Styles specific to index.html and shared styles */
+      body,
+      .container,
+      .card,
+      section,
+      .overview,
+      .form-section {
+        background: rgb(249, 250, 251) !important;
+        color: #222 !important;
+      }
+
+      nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100vw;
+        background: #ffffff;
+        border-top: 1px solid #f4fff8;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        padding: 1rem 0 1.5rem 0;
+        z-index: 100;
+      }
+
+      nav a {
+        flex: 1;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.75rem 0;
+        border-radius: 2rem;
+        font-size: 16px;
+        text-decoration: none;
+        color: #96c5a9;
+        transition: background 0.2s, color 0.2s;
+      }
+
+      nav a svg,
+      nav a span {
+        color: #96c5a9;
+        fill: #96c5a9;
+      }
+
+      nav a.active,
+      nav a.nav-active {
+        background: #38e07b !important;
+        color: #fff !important;
+        font-weight: bold;
+      }
+
+      nav a.active svg,
+      nav a.active span {
+        color: #fff !important;
+        fill: #fff !important;
+      }
+
+      button,
+      .btn {
+        display: block;
+        width: 100%;
+        padding: 1rem;
+        border: none;
+        border-radius: var(--border-radius);
+        background: var(--primary-color);
+        color: var(--text-light);
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        margin-bottom: 16px;
+        transition: background 0.2s;
+      }
+
+      button.logout {
+        background: #e53935;
+        color: #fff;
+      }
+
+      button:hover,
+      .btn:hover {
+        background: var(--accent-color);
+        color: var(--text-dark);
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 1rem;
+        border-radius: var(--border-radius);
+        border: 1px solid #264532;
+        font-size: 1rem;
+        margin-bottom: 1rem;
+        box-sizing: border-box;
+      }
+
+      @media (max-width: 600px) {
+        html,
+        body {
+          font-size: 17px;
+        }
+
+        nav a {
+          font-size: 15px;
+          padding: 0.75rem 0;
+        }
+
+        button,
+        .btn {
+          padding: 0.85rem;
+          font-size: 1rem;
+        }
+      }
+
+      /* Custom styles for loading animation */
+      .loading-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(255, 255, 255, 0.8);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 999;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+      }
+
+      .loading-overlay.visible {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .loader {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid var(--primary-color);
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .button-transition {
+        transition: transform 0.1s ease-in-out;
+      }
+
+      .button-transition:active {
+        transform: scale(0.95);
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-900">
+    <div class="container">
+      <div
+        class="relative flex size-full min-h-screen flex-col bg-white"
+        style="font-family: 'Inter', sans-serif"
+      >
+        <div class="flex flex-col h-full px-6 py-8">
+          <header class="flex items-center justify-center mb-12">
+            <div class="flex items-center gap-3">
+              <span class="material-icons text-[var(--primary-color)] text-3xl"
+                >eco</span
+              >
+              <h1 class="text-2xl font-bold text-gray-800">Green Champion</h1>
+            </div>
+          </header>
+          <main class="flex-grow flex flex-col">
+            <div class="text-center">
+              <h2 class="text-3xl font-bold tracking-tight mb-2">
+                Welcome Back
+              </h2>
+              <p class="text-gray-600 text-base">
+                Log in to continue your mission.
+              </p>
+            </div>
+            <div class="mt-10 space-y-6">
+              <div>
+                <label class="text-sm font-medium text-gray-700" for="phone"
+                  >Phone Number</label
+                >
+                <div class="relative mt-2">
+                  <span
+                    class="material-icons absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"
+                    >phone_iphone</span
+                  >
+                  <input
+                    class="form-input w-full rounded-xl border border-gray-300 bg-white py-3.5 pl-12 pr-4 text-gray-900 placeholder:text-gray-400 focus:border-[var(--primary-color)] focus:ring-1 focus:ring-[var(--primary-color)]"
+                    id="phone"
+                    name="phone"
+                    placeholder="Enter your phone number"
+                    type="tel"
+                  />
+                </div>
+              </div>
+              <div>
+                <label class="text-sm font-medium text-gray-700" for="otp"
+                  >OTP</label
+                >
+                <div class="relative mt-2">
+                  <span
+                    class="material-icons absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"
+                    >password</span
+                  >
+                  <input
+                    class="form-input w-full rounded-xl border border-gray-300 bg-white py-3.5 pl-12 pr-4 text-gray-900 placeholder:text-gray-400 focus:border-[var(--primary-color)] focus:ring-1 focus:ring-[var(--primary-color)]"
+                    id="otp"
+                    name="otp"
+                    pattern="[0-9]*"
+                    placeholder="Enter your OTP"
+                    type="text"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="mt-8">
+              <button
+                id="loginBtn"
+                class="w-full rounded-full bg-[var(--primary-color)] py-4 text-center text-base font-semibold text-white shadow-sm transition-colors hover:bg-teal-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary-color)] button-transition"
+                type="button"
+              >
+                Login
+              </button>
+            </div>
+            <div class="text-center mt-6">
+              <a
+                class="text-sm font-medium text-[var(--primary-color)] hover:text-teal-700"
+                href="#"
+                >Resend OTP</a
+              >
+            </div>
+          </main>
+          <footer class="py-6 mt-auto text-center">
+            <p class="text-gray-500 text-xs">
+              By continuing, you agree to our
+              <a
+                class="font-medium text-[var(--primary-color)] hover:text-teal-700"
+                href="#"
+                >Terms of Service</a
+              >
+              and
+              <a
+                class="font-medium text-[var(--primary-color)] hover:text-teal-700"
+                href="#"
+                >Privacy Policy</a
+              >.
+            </p>
+          </footer>
+        </div>
+      </div>
+    </div>
+
+    <div id="loadingOverlay" class="loading-overlay">
+      <div class="loader"></div>
+    </div>
+
+    <script>
+      document.getElementById('loginBtn').onclick = function () {
+        var phone = document.getElementById('phone').value.trim();
+        var otp = document.getElementById('otp').value.trim();
+        var loadingOverlay = document.getElementById('loadingOverlay');
+
+        // Basic validation
+        if (!phone) {
+          alert('Please enter your phone number.');
+          return;
+        }
+        if (!otp || otp.length !== 4 || !/^[0-9]{4}$/.test(otp)) {
+          alert('Please enter a valid 4-digit OTP.');
+          return;
+        }
+
+        // Show loading animation and disable button
+        loadingOverlay.classList.add('visible');
+        this.disabled = true;
+
+        // Simulate a network request with a delay
+        setTimeout(function () {
+          // Redirect to the dashboard
+          window.location.href = 'dashboard.html';
+        }, 2000); // 2-second delay
+      };
+    </script>
+  </body>
+</html>

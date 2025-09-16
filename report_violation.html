@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Report Violation | Green Champion</title>
+    <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect" />
+    <link
+      as="style"
+      href="https://fonts.googleapis.com/css2?display=swap&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900&amp;family=Spline+Sans%3Awght%40400%3B500%3B700"
+      onload="this.rel='stylesheet'"
+      rel="stylesheet"
+    />
+    <link href="data:image/x-icon;base64," rel="icon" type="image/x-icon" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style>
+      /* Combined CSS from shared.css and other styles */
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+      :root {
+        --primary-color: #00796b;
+        --secondary-color: #e0f2f1;
+        --accent-color: #38e07b;
+        --background-dark: #122118;
+        --background-light: #f8fafc;
+        --text-dark: #101713;
+        --text-light: #fff;
+        --border-radius: 1rem;
+        --font-family: 'Inter', Arial, sans-serif;
+      }
+
+      html,
+      body {
+        font-family: var(--font-family);
+        margin: 0;
+        padding: 0;
+        background: var(--background-light);
+        color: var(--text-dark);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      body,
+      .container,
+      .card,
+      section,
+      .overview,
+      .form-section {
+        background: rgb(249, 250, 251) !important;
+        color: #222 !important;
+      }
+      
+      nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100vw;
+        background: #ffffff;
+        border-top: 1px solid #f4fff8;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        padding: 1rem 0 1.5rem 0;
+        z-index: 100;
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      nav a {
+        flex: 1;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.75rem 0;
+        border-radius: 2rem;
+        font-size: 16px;
+        text-decoration: none;
+        color: #96c5a9;
+        transition: background 0.2s, color 0.2s, transform 0.2s;
+      }
+
+      nav a svg,
+      nav a span {
+        color: #96c5a9;
+        fill: #96c5a9;
+      }
+
+      nav a.active,
+      nav a.nav-active {
+        background: var(--accent-color) !important;
+        color: var(--text-light) !important;
+        font-weight: bold;
+      }
+
+      nav a.active svg,
+      nav a.active span {
+        color: var(--text-light) !important;
+        fill: var(--text-light) !important;
+      }
+
+      button,
+      .btn {
+        display: block;
+        width: 100%;
+        padding: 1rem;
+        border: none;
+        border-radius: var(--border-radius);
+        background: var(--accent-color);
+        color: var(--text-dark);
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        margin-bottom: 16px;
+        transition: background 0.2s;
+      }
+
+      button.logout {
+        background: #e53935;
+        color: #fff;
+      }
+
+      button:hover,
+      .btn:hover {
+        background: var(--primary-color);
+        color: var(--text-light);
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 1rem;
+        border-radius: var(--border-radius);
+        border: 1px solid #264532;
+        font-size: 1rem;
+        margin-bottom: 1rem;
+        box-sizing: border-box;
+      }
+      
+      /* New and modified styles for this page */
+      .header-container {
+        padding: 1.5rem;
+      }
+
+      .back-button {
+        background: var(--secondary-color);
+        color: var(--text-dark);
+        transition: background 0.2s;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      }
+      
+      .back-button:hover {
+        background: var(--primary-color);
+        color: var(--text-light);
+      }
+
+      .reward-fine-container {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .reward-fine-label {
+        font-weight: bold;
+        cursor: pointer;
+        color: #555;
+        display: flex;
+        align-items: center;
+      }
+
+      .reward-fine-label input[type="radio"] {
+        margin-right: 0.5rem;
+        accent-color: var(--accent-color);
+      }
+
+      .action-card {
+        background: #f8f8f8;
+        border-radius: 1rem;
+        padding: 1.25rem;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+        margin-bottom: 1rem;
+      }
+
+      .action-card-title {
+        font-weight: bold;
+        font-size: 1.1em;
+        margin-bottom: 1rem;
+        color: #222;
+      }
+
+      .action-card input,
+      .action-card textarea {
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        padding: 0.75rem;
+        font-size: 1em;
+        border-radius: 0.5rem;
+      }
+      
+      /* Custom styles for file upload area */
+      .upload-area {
+        background: #fff;
+        border: 2px dashed var(--primary-color);
+        border-radius: 1rem;
+        padding: 2.5rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 1rem;
+        cursor: pointer;
+        transition: background-color 0.2s;
+      }
+
+      .upload-area:hover {
+        background: var(--secondary-color);
+      }
+
+      .upload-icon-container {
+        background: var(--secondary-color);
+        width: 4rem;
+        height: 4rem;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .upload-text {
+        color: var(--primary-color);
+        font-weight: 500;
+      }
+
+      .upload-subtext {
+        color: #96c5a9;
+        font-size: 0.875rem;
+      }
+
+      @media (max-width: 600px) {
+        html,
+        body {
+          font-size: 16px;
+        }
+
+        .container {
+          max-width: 100vw;
+          padding: 0 !important;
+        }
+        
+        .main-content-padding {
+            padding: 1rem;
+        }
+
+        nav a {
+          font-size: 12px;
+          padding: 0.5rem 0;
+        }
+        
+        .action-card-title {
+            font-size: 1em;
+        }
+        
+        .reward-fine-container {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .reward-fine-label {
+            justify-content: center;
+        }
+
+        .action-card input,
+        .action-card textarea {
+            font-size: 0.9em;
+        }
+        
+        .upload-area {
+            padding: 1.5rem;
+        }
+        
+        .upload-text {
+            font-size: 0.9em;
+        }
+        
+        .upload-subtext {
+            font-size: 0.75em;
+        }
+        
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-900">
+    <div class="container w-full max-w-none px-0 py-4">
+      <div
+        class="relative flex size-full min-h-screen flex-col bg-white"
+        style="font-family: 'Spline Sans', 'Noto Sans', sans-serif"
+      >
+        <div class="flex-grow main-content-padding">
+          <div class="flex items-center bg-transparent justify-between header-container">
+            <button
+              class="text-white flex size-10 shrink-0 items-center justify-center rounded-full back-button"
+              onclick="window.history.back()"
+            >
+              <svg
+                fill="currentColor"
+                height="24px"
+                viewBox="0 0 256 256"
+                width="24px"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"
+                ></path>
+              </svg>
+            </button>
+            <h2
+              class="text-black p-3 text-3xl font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-10"
+            >
+              Report Violation
+            </h2>
+          </div>
+          <div class="flex w-full flex-col gap-4">
+            <label class="flex flex-col gap-2">
+              <p class="text-black p-2 text-xl text-base font-medium leading-normal">
+                Violation Type
+              </p>
+              <div class="relative">
+                <input
+                  class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#222] focus:outline-0 focus:ring-2 focus:ring-[var(--accent-color)] border-none bg-[#f3f4f6] h-14 placeholder:text-[#222] p-3 text-base font-normal leading-normal pr-10"
+                  value="Bulk generator not complying"
+                />
+                <div
+                  class="absolute inset-y-0 right-0 flex items-center pr-4 text-[#96c5a9]"
+                >
+                  <svg
+                    fill="currentColor"
+                    height="20px"
+                    viewBox="0 0 256 256"
+                    width="20px"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"
+                    ></path>
+                  </svg>
+                </div>
+              </div>
+            </label>
+            <label class="flex flex-col gap-2">
+              <p class="text-black p-2 text-xl text-base font-medium leading-normal">
+                Location
+              </p>
+              <div class="relative">
+                <input
+                  class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#222] focus:outline-0 focus:ring-2 focus:ring-[var(--accent-color)] border-none bg-[#f3f4f6] h-14 placeholder:text-[#222] p-3 text-base font-normal leading-normal pl-12"
+                  placeholder="Enter location"
+                />
+                <div
+                  class="absolute inset-y-0 left-0 flex items-center pl-4 text-[var(--accent-color)]"
+                >
+                  <svg
+                    fill="currentColor"
+                    height="24px"
+                    viewBox="0 0 256 256"
+                    width="24px"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,34.29,22.84,72.33,80.41,118.81a8,8,0,0,0,15.18,0C193.16,176.33,216,138.29,216,104A88.1,88.1,0,0,0,128,16Zm0,206.59C79.8,178.4,48,142.17,48,104a80,80,0,0,1,160,0C208,142.17,176.2,178.4,128,222.59Z"
+                    ></path>
+                  </svg>
+                </div>
+              </div>
+            </label>
+            <label class="flex flex-col gap-2">
+              <p class="text-black p-2 text-xl text-base font-medium leading-normal">
+                Description
+              </p>
+              <textarea
+                class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#222] focus:outline-0 focus:ring-2 focus:ring-[var(--accent-color)] border-none bg-[#f3f4f6] min-h-36 placeholder:text-[#222] p-3 text-base font-normal leading-normal"
+                placeholder="Describe the violation in detail"
+              ></textarea>
+            </label>
+            <div class="mb-6">
+              <div class="reward-fine-container">
+                <label class="reward-fine-label">
+                  <input
+                    type="radio"
+                    name="worker_action"
+                    value="reward"
+                    id="rewardToggle"
+                    checked
+                    onclick="toggleWorkerAction('reward')"
+                  />
+                  Reward Worker
+                </label>
+                <label class="reward-fine-label">
+                  <input
+                    type="radio"
+                    name="worker_action"
+                    value="fine"
+                    id="fineToggle"
+                    onclick="toggleWorkerAction('fine')"
+                  />
+                  Fine Worker
+                </label>
+              </div>
+              <div id="rewardBlock" class="action-card">
+                <div class="action-card-title">
+                  Reward Worker (Best Performance Report)
+                </div>
+                <input
+                  type="text"
+                  name="reward_worker_id"
+                  placeholder="Enter worker's name/ID"
+                />
+                <input
+                  type="number"
+                  name="reward_points"
+                  min="1"
+                  max="100"
+                  placeholder="Reward points/bonus"
+                />
+                <textarea
+                  name="reward_reason"
+                  rows="2"
+                  placeholder="Reason for reward (optional)"
+                ></textarea>
+              </div>
+              <div id="fineBlock" class="action-card" style="display: none;">
+                <div class="action-card-title">
+                  Fine Worker (Penalty for Poor Performance)
+                </div>
+                <input
+                  type="text"
+                  name="fine_worker_id"
+                  placeholder="Enter worker's name/ID"
+                />
+                <input
+                  type="number"
+                  name="fine_amount"
+                  min="1"
+                  max="10000"
+                  placeholder="Fine amount"
+                />
+                <textarea
+                  name="fine_reason"
+                  rows="2"
+                  placeholder="Reason for fine (optional)"
+                ></textarea>
+              </div>
+            </div>
+            <div>
+              <h3
+                class="text-black p-2 text-xl text-base font-medium leading-tight tracking-[-0.015em] pb-2 pt-2"
+              >
+                Evidence*
+              </h3>
+              <p class="text-[#96c5a9] text-sm font-normal leading-normal">
+                Photo or video evidence is mandatory for processing the report.
+              </p>
+            </div>
+            <div class="upload-area">
+              <div class="upload-icon-container">
+                <svg
+                  class="text-[var(--accent-color)]"
+                  fill="currentColor"
+                  height="32px"
+                  viewBox="0 0 256 256"
+                  width="32px"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M208,88H152a8,8,0,0,1-8-8V24a8,8,0,0,0-8-8H56A16,16,0,0,0,40,32V224a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V96A8,8,0,0,0,208,88ZM152,44.69,187.31,80H152ZM200,224H56V32h80V88a16,16,0,0,0,16,16h56Z"
+                  ></path>
+                </svg>
+              </div>
+              <div class="flex w-full flex-col items-center gap-1">
+                <p class="upload-text">
+                  Upload Photo/Video
+                </p>
+                <p class="upload-subtext">
+                  Tap to select from your gallery
+                </p>
+              </div>
+              <button
+                class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-4 bg-[var(--accent-color)] text-[var(--text-dark)] text-sm font-bold leading-normal tracking-[0.015em] mt-2 btn-hover-effect"
+              >
+                <span class="truncate">Browse Files</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="sticky bottom-0">
+          <div class="flex px-0 py-3">
+            <button
+              class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-full h-14 px-5 flex-1 bg-[var(--accent-color)] text-[var(--text-dark)] text-lg font-bold hover:bg-[#f3f4f6] transition-opacity shadow"
+            >
+              <span class="truncate">Submit Report</span>
+            </button>
+          </div>
+          <nav
+            class="flex items-center justify-around border-t border-t-[#e0f2f1] bg-white py-2 pb-3 shadow-lg"
+          >
+            <a
+              class="flex flex-col items-center gap-1 text-[#96c5a9] rounded-full"
+              href="/dashboard.html"
+            >
+              <svg
+                fill="currentColor"
+                height="24"
+                viewBox="0 0 256 256"
+                width="24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M218.83,103.77l-80-75.48a1.14,1.14,0,0,1-.11-.11,16,16,0,0,0-21.53,0l-.11.11L37.17,103.77A16,16,0,0,0,32,115.55V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V160h32v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V115.55A16,16,0,0,0,218.83,103.77ZM208,208H160V160a16,16,0,0,0-16-16H112a16,16,0,0,0-16,16v48H48V115.55l.11-.1L128,40l79.9,75.43.11.1Z"
+                ></path>
+              </svg>
+              <span class="text-xs font-medium">Dashboard</span>
+            </a>
+            <a
+              class="flex flex-col items-center gap-1 rounded-full"
+              href="/inspection.html"
+            >
+              <svg
+                fill="currentColor"
+                height="24"
+                viewBox="0 0 256 256"
+                width="24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M229.66,229.66a8,8,0,0,1-11.32,0l-50.06-50.07a88,88,0,1,1,11.32-11.31l50.06,50.06A8,8,0,0,1,229.66,229.66ZM112,184a72,72,0,1,0-72-72A72.08,72.08,0,0,0,112,184Z"
+                ></path>
+              </svg>
+              <span class="text-xs font-medium">Inspections</span>
+            </a>
+            <a
+              class="flex flex-col items-center gap-1 text-[#96c5a9] rounded-full active"
+              href="/report_violation.html"
+            >
+              <svg
+                fill="currentColor"
+                height="24"
+                viewBox="0 0 256 256"
+                width="24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M230.76,51.73A8,8,0,0,0,224,48H32a8,8,0,0,0-5.41,13.9l42.09,38.57-42.56,46.1A8,8,0,0,0,32,160H165.62l-28.84,60.56a8,8,0,1,0,14.44,6.88l80-168A8,8,0,0,0,230.76,51.73ZM173.23,144h-123l35.61-38.57a8,8,0,0,0-.47-11.33L52.57,64H211.33Z"
+                ></path>
+              </svg>
+              <span class="text-xs font-medium">Violations</span>
+            </a>
+            <a
+              class="flex flex-col items-center gap-1 text-[#96c5a9]"
+              href="/profile.html"
+            >
+              <svg
+                fill="currentColor"
+                height="24"
+                viewBox="0 0 256 256"
+                width="24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"
+                ></path>
+              </svg>
+              <span class="text-xs font-medium">Profile</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+    </div>
+    <script>
+      function toggleWorkerAction(action) {
+        document.getElementById('rewardBlock').style.display =
+          action === 'reward' ? 'block' : 'none';
+        document.getElementById('fineBlock').style.display =
+          action === 'fine' ? 'block' : 'none';
+      }
+    </script>
+  </body>
+</html>
